@@ -1,0 +1,9 @@
+function sendCommand(action) {
+    fetch('http://localhost:3000/send-command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action })
+    })
+    .then(response => console.log("Command sent:", action))
+    .catch(err => console.error(err));
+}

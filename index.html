@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Unreal Engine Control</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        button { font-size: 20px; padding: 15px 30px; margin: 10px; cursor: pointer; }
+        #qrcode { margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h1>Control Unreal Engine</h1>
+
+    <button onclick="sendCommand('jump')">Jump</button>
+    <button onclick="sendCommand('light_on')">Turn Light On</button>
+
+    <div id="qrcode"></div>
+
+    <!-- QRCode.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Generate QR code pointing to this webpage
+        new QRCode(document.getElementById("qrcode"), {
+            text: "http://10.54.202.164:3000",
+            width: 200,
+            height: 200
+        });
+
+        // Function to send commands to Node.js server
+        function sendCommand(action) {
+            fetch('http://10.54.202.164:3000/send-command', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: action })
+            })
+            .then(response => console.log("Command sent:", action))
+            .catch(err => console.error("Error sending command:", err));
+        }
+    </script>
+</body>
+</html>
